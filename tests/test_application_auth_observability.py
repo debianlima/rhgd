@@ -66,6 +66,24 @@ class TestApplicationAuth(unittest.TestCase):
             with self.assertRaises(ReplayError): a.verify('POST','/rhgd/envelope',body,headers)
             a.close()
 
+    def test_revoked_peer_and_key_rejected_before_replay_record(self):
+        with tempfile.TemporaryDirectory() as td:
+            now=1_700_000_000_000; body=b'{}'; db=Path(td)/'auth.sqlite3'
+            headers=build_auth_headers(self.binding,'POST','/rhgd/envelope',body,timestamp_ms=now,nonce='nonce-revoked-012345')
+            a=RequestAuthenticator({'key-a':self.binding},nonce_store=PersistentNonceStore(db),
+                                   joined_peer_ids={'peer-a'},revoked_peer_ids={'peer-a'},
+                                   clock_ms=lambda:now)
+            with self.assertRaises(AuthError): a.verify('POST','/rhgd/envelope',body,headers)
+            a.close()
+        with tempfile.TemporaryDirectory() as td:
+            now=1_700_000_000_000; body=b'{}'; db=Path(td)/'auth.sqlite3'
+            headers=build_auth_headers(self.binding,'POST','/rhgd/envelope',body,timestamp_ms=now,nonce='nonce-revoked-012345')
+            a=RequestAuthenticator({'key-a':self.binding},nonce_store=PersistentNonceStore(db),
+                                   joined_peer_ids={'peer-a'},revoked_key_ids={'key-a'},
+                                   clock_ms=lambda:now)
+            with self.assertRaises(AuthError): a.verify('POST','/rhgd/envelope',body,headers)
+            a.close()
+
     def test_secret_not_persisted_and_multiple_keys_supported(self):
         with tempfile.TemporaryDirectory() as td:
             db=Path(td)/'auth.sqlite3'; now=1_700_000_000_000

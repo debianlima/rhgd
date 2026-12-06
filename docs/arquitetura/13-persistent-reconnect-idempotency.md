@@ -26,3 +26,18 @@ Isso foi executado WireGuard→IPsec e IPsec→WireGuard. Os IDs enviados por ca
 ## O que a prova não afirma
 
 Os restarts foram de processo e reconexão real na overlay. A U13 não afirma power-loss/hard-crash de máquina, não instala daemon supervisionado de produção, não adiciona autenticação própria de aplicação e não prova lease/fence PGD durante execução real de modelo. Esses itens continuam gates separados antes de produção.
+
+## N01 — identidade, admissão e revogação (DEV)
+
+A camada `application_auth.py` já verifica assinatura HMAC, binding `key_id/peer_id`,
+janela de relógio, nonce durável e join explícito. A N01 acrescenta negação de
+`revoked_peer_ids` e `revoked_key_ids` antes do registro de nonce, mantendo a
+fronteira: identidade/admissão não concede grant nem autoriza execução.
+
+Cobertura: `tests/test_application_auth_observability.py` e suíte completa
+`python -m unittest discover -s tests -q` = 59/59 PASS.
+
+Fora desta fatia, permanecem como próxima ação: rebind de `device_id/peer_id`
+após reinstalação, recuperação de histórico apenas ao participante autenticado e
+distinção explícita `ACK_STORE`/`ACK_RECEIVED`. Nada disso é alegado como pronto.
+

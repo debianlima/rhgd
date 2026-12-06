@@ -106,3 +106,10 @@ Release: `0.0.1 / STANDBY_CANDIDATE`.
 
 ## Próxima unidade
 - Nenhuma nova entrada RHGD declarada após 76. Retornar ao fecho recursivo PGH U282 e consumir este safe point RHGD; qualquer novo trabalho RHGD exige nova entrada/reserva.
+
+## RHGD-N01 — identidade e admissão (DEV)
+- `application_auth.py`: HMAC, binding key/peer, join explícito, janela de relógio,
+  nonce durável; agora também `revoked_peer_ids`/`revoked_key_ids`.
+- Suíte completa: 59/59 PASS.
+- Rebind/histórico/ACK_STORE vs ACK_RECEIVED ficam como próxima ação; não alegados.
+

@@ -164,12 +164,16 @@ class RequestAuthenticator:
         *,
         nonce_store: PersistentNonceStore,
         joined_peer_ids: set[str],
+        revoked_peer_ids: set[str] | None = None,
+        revoked_key_ids: set[str] | None = None,
         clock_ms: Callable[[], int] = _clock_ms,
         max_clock_skew_ms: int = 30_000,
     ) -> None:
         self.bindings = dict(bindings)
         self.nonce_store = nonce_store
         self.joined_peer_ids = frozenset(joined_peer_ids)
+        self.revoked_peer_ids = frozenset(revoked_peer_ids or ())
+        self.revoked_key_ids = frozenset(revoked_key_ids or ())
         self.clock_ms = clock_ms
         self.max_clock_skew_ms = int(max_clock_skew_ms)
         if self.max_clock_skew_ms < 0:
@@ -190,6 +194,10 @@ class RequestAuthenticator:
             raise AuthError("unknown key id")
         if peer_id != binding.peer_id:
             raise AuthError("peer/key binding mismatch")
+        if key_id in self.revoked_key_ids:
+            raise AuthError("revoked key id")
+        if peer_id in self.revoked_peer_ids:
+            raise AuthError("revoked peer")
         if peer_id not in self.joined_peer_ids:
             raise AuthError("peer is not explicitly joined")
         try:
