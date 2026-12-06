@@ -1,0 +1,4 @@
+date=2026-12-06T07:24:54Z
+GET /rhgd/metrics (sem Authorization)
+{"error":"AuthError"}
+http_status=401

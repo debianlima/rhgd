@@ -1,0 +1,4 @@
+date=2026-12-06T07:24:54Z
+target=127.0.0.1:18089
+GET /rhgd/health
+{"schema_version":"rhgd-health/1","status":"ok"}
