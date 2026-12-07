@@ -113,3 +113,9 @@ Release: `0.0.1 / STANDBY_CANDIDATE`.
 - Suíte completa: 59/59 PASS.
 - Rebind/histórico/ACK_STORE vs ACK_RECEIVED ficam como próxima ação; não alegados.
 
+## RHGD-N01 — fechamento DEV na retomada (2026-12-07T02:26:08Z)
+- gates observados: regressão RHGD `59/59 PASS`; `RHGD_PROJECT_VERIFY=PASS`; telemetria da unidade emitida (`telemetry_order=RESUMED_WITHOUT_PRIOR_INICIO`).
+- `AUTHORITY_EFFECT=NONE` preservado: nenhum grant, scheduler, lease ou admissão novos.
+- limites não alegados: HMAC simétrico em DEV (produção exige assinatura assimétrica); sem fornecedor real ou cópia física.
+- próxima ação real permanece `rebind`/`histórico` e `ACK_STORE` vs `ACK_RECEIVED`.
+
